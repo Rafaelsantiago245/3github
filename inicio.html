@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Início</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #1b2838;
+      color: white;
+    }
+
+    /* Barra superior */
+    .navbar {
+      background-color: #171a21;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h2 {
+      margin: 0;
+      color: #66c0f4;
+    }
+
+    .usuario {
+      font-size: 14px;
+    }
+
+    /* Banner destaque */
+    .banner {
+      background: url('https://cdn.cloudflare.steamstatic.com/store/home/store_home_share.jpg') no-repeat center/cover;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      padding-left: 30px;
+    }
+
+    .banner h1 {
+      background: rgba(0,0,0,0.6);
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    /* Lista de jogos */
+    .container {
+      padding: 20px;
+    }
+
+    .jogos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+    }
+
+    .jogo {
+      background-color: #2a475e;
+      padding: 10px;
+      border-radius: 8px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .jogo:hover {
+      transform: scale(1.05);
+      background-color: #66c0f4;
+      color: black;
+    }
+
+    .jogo img {
+      width: 100%;
+      border-radius: 5px;
+    }
+
+    .jogo p {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+  <h2>Minha Steam</h2>
+  <div class="usuario" id="usuario"></div>
+</div>
+
+<!-- Banner -->
+<div class="banner">
+  <h1>Bem-vindo à sua biblioteca</h1>
+</div>
+
+<!-- Jogos -->
+<div class="container">
+  <h3>Jogos em destaque</h3>
+
+  <div class="jogos">
+    <div class="jogo">
+      <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg">
+      <p>CS:GO</p>
+    </div>
+
+    <div class="jogo">
+      <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/570/header.jpg">
+      <p>Dota 2</p>
+    </div>
+
+    <div class="jogo">
+      <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg">
+      <p>Team Fortress 2</p>
+    </div>
+
+    <div class="jogo">
+      <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg">
+      <p>GTA V</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const nome = localStorage.getItem("usuario");
+  document.getElementById("usuario").innerText = "👤 " + nome;
+</script>
+
+</body>
+</html>
